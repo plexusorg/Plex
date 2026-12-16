@@ -50,7 +50,18 @@ public final class CommandUtils
             {
                 return true;
             }
+            // Paper wraps a Brigadier command in a new object on each lookup, so equals never matches its aliases.
+            // Only the wrapper for the main label lists the aliases, so check both directions.
+            if (hasAlias(configuredCommand, bareLabel) || hasAlias(enteredCommand, commandName))
+            {
+                return true;
+            }
         }
         return false;
+    }
+
+    private static boolean hasAlias(Command command, String label)
+    {
+        return command != null && command.getAliases().stream().anyMatch(alias -> alias.equalsIgnoreCase(label));
     }
 }
